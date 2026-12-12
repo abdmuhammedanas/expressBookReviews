@@ -30,3 +30,10 @@ the server must be sent on subsequent review requests.
 Review requests accept `{ "review": "..." }`. Each user's review is stored
 separately, and users can only update or delete their own review. User and
 review data is held in memory and resets when the server restarts.
+
+## Axios client methods
+
+`router/general.js` exports four async Axios helpers through `bookClient`:
+`getAllBooks()`, `getBookByISBN(isbn)`, `getBooksByAuthor(author)`, and
+`getBooksByTitle(title)`. They return the response data and use
+`BOOKSHOP_API_URL` if set, or `http://localhost:${PORT || 5000}` by default.

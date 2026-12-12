@@ -1,8 +1,20 @@
 const express = require('express');
+const axios = require("axios");
 const books = require("./booksdb.js");
 const isValid = require("./auth_users.js").isValid;
 const users = require("./auth_users.js").users;
 const public_users = express.Router();
+const bookApi = axios.create({
+    baseURL: process.env.BOOKSHOP_API_URL || `http://localhost:${process.env.PORT || 5000}`
+});
+
+const getAllBooks = async () => (await bookApi.get("/")).data;
+const getBookByISBN = async (isbn) =>
+    (await bookApi.get(`/isbn/${encodeURIComponent(isbn)}`)).data;
+const getBooksByAuthor = async (author) =>
+    (await bookApi.get(`/author/${encodeURIComponent(author)}`)).data;
+const getBooksByTitle = async (title) =>
+    (await bookApi.get(`/title/${encodeURIComponent(title)}`)).data;
 
 const validCredentials = (username, password) =>
     typeof username === "string" && username.trim().length > 0 &&
@@ -71,3 +83,9 @@ public_users.get('/review/:isbn', async (req, res) => {
 });
 
 module.exports.general = public_users;
+module.exports.bookClient = {
+    getAllBooks,
+    getBookByISBN,
+    getBooksByAuthor,
+    getBooksByTitle
+};
